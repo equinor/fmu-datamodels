@@ -1,6 +1,7 @@
 """Test the pydantic schema"""
 
 from copy import deepcopy
+from pathlib import Path
 from typing import get_args
 from uuid import UUID
 
@@ -10,6 +11,7 @@ from pydantic import BaseModel, ValidationError
 from fmu.datamodels import FmuResults
 from fmu.datamodels.common.enums import Classification
 from fmu.datamodels.fmu_results.fields import Aggregation, Realization
+from fmu.datamodels.fmu_results.fmu_results import ObjectMetadata
 
 
 def test_for_optional_fields_without_default(
@@ -152,6 +154,50 @@ def test_file_field(fluid_contact_metadata: dict) -> None:
     del fluid_contact_metadata["file"]["relative_path"]
     with pytest.raises(ValidationError):
         FmuResults.model_validate(fluid_contact_metadata)
+
+
+@pytest.mark.parametrize(
+    ("relative_path", "runpath_relative_path", "directories"),
+    [
+        (
+            "realization-0/iter-0/share/results/maps/surface.gri",
+            "share/results/maps/surface.gri",
+            {
+                "relative_path_dir": "realization-0/iter-0/share/results/maps",
+                "runpath_relative_path_dir": "share/results/maps",
+            },
+        ),
+        ("surface.gri", None, {"relative_path_dir": "."}),
+        ("surface.gri", None, {}),
+    ],
+)
+def test_file_directory_fields(
+    fluid_contact_metadata: dict,
+    relative_path: str,
+    runpath_relative_path: str | None,
+    directories: dict[str, str],
+) -> None:
+    """Preserve optional directory values supplied in the metadata."""
+    file_metadata = fluid_contact_metadata["file"]
+    file_metadata["relative_path"] = relative_path
+    if runpath_relative_path is not None:
+        file_metadata["runpath_relative_path"] = runpath_relative_path
+    file_metadata.update(directories)
+
+    model = FmuResults.model_validate(fluid_contact_metadata)
+    assert isinstance(model.root, ObjectMetadata)
+    directory_fields = {"relative_path_dir", "runpath_relative_path_dir"}
+    assert model.root.file.model_dump(exclude_none=True, include=directory_fields) == {
+        key: Path(value) for key, value in directories.items()
+    }
+    assert (
+        model.root.file.model_dump(
+            mode="json",
+            exclude_none=True,
+            include=directory_fields,
+        )
+        == directories
+    )
 
 
 def test_aggregation_and_realalization_field(fluid_contact_metadata: dict) -> None:

@@ -44,9 +44,14 @@ if TYPE_CHECKING:
 class FmuResultsSchema(SchemaBase):
     """The main metadata export describing the results."""
 
-    VERSION: VersionStr = "0.27.0"
+    VERSION: VersionStr = "0.28.0"
 
     VERSION_CHANGELOG: str = """
+    #### 0.28.0
+
+    - Added `file.relative_path_dir` and `file.runpath_relative_path_dir`.
+    - Added both directory fields and `file.runpath_relative_path` to `$contractual`.
+
     #### 0.27.0
 
     - Accept base64 MD5 checksums in `file.checksum_md5` in addition to
@@ -260,6 +265,9 @@ class FmuResultsSchema(SchemaBase):
         "data.vertical_domain",
         "file.checksum_md5",
         "file.relative_path",
+        "file.relative_path_dir",
+        "file.runpath_relative_path",
+        "file.runpath_relative_path_dir",
         "file.size_bytes",
         "fmu.aggregation.operation",
         "fmu.aggregation.realization_ids",

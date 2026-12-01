@@ -48,6 +48,12 @@ class File(BaseModel):
     )
     """The path of a file relative to the case root."""
 
+    relative_path_dir: Path | None = Field(
+        default=None,
+        examples=["realization-0/iter-0/share/results/maps"],
+    )
+    """The parent directory of ``relative_path``, or ``.`` at the case root."""
+
     runpath_relative_path: Path | None = Field(
         default=None,
         examples=["share/results/maps/volantis_gp_base--depth.gri"],
@@ -56,6 +62,12 @@ class File(BaseModel):
     The path of a file relative to the runpath root of the realization.
     For files exported with the fmu.context ``case`` the field will be None.
     """
+
+    runpath_relative_path_dir: Path | None = Field(
+        default=None,
+        examples=["share/results/maps"],
+    )
+    """The parent directory of ``runpath_relative_path``, if that path is set."""
 
     checksum_md5: MD5HashStr = Field(examples=["XUFAKrxLKna5cZ2REBfFkg=="])
     """The MD5 checksum of the file, encoded as base64 or hexadecimal."""

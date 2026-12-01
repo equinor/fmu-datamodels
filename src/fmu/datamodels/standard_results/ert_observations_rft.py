@@ -17,6 +17,15 @@ class ErtObservationsRftResultRow(BaseModel):
 
     model_config = ConfigDict(use_attribute_docstrings=True)
 
+    observation_id: str | None = Field(default=None)
+    """Hash used to relate this observation to its response. Optional."""
+
+    realization: int | None = Field(default=None)
+    """The realization used to match this observation. Optional."""
+
+    well_connection_cell: list[int] | None = Field(default=None)
+    """The realization-specific well connection cell. Optional."""
+
     response_key: str
     """Index column. The response key this row represents. Required."""
 
@@ -68,10 +77,18 @@ class ErtObservationsRftSchema(SchemaBase):
     and schema location corresponds directly with the values and their validation
     constraints, documented above."""
 
-    VERSION: VersionStr = "0.1.1"
+    VERSION: VersionStr = "1.0.0"
     """The version of this schema."""
 
     VERSION_CHANGELOG: str = """
+    #### 1.0.0
+
+    - Changed observation IDs to hashes and added realization and well connection cell.
+
+    #### 0.2.0
+
+    - Added optional `observation_id` field to relate observations to responses.
+
     #### 0.1.1
 
     - Added attribute docstrings to all fields in the 

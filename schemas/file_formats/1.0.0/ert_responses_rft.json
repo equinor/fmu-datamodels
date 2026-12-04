@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "ErtResponsesRftResultRow": {
+      "description": "Represents the columns of a row in a Ert rft responses export.\n\nThese fields are the current agreed upon standard result. Changes to the fields or\ntheir validation should cause the version defined in the standard result schema to\nincrease the version number in a way that corresponds to the schema versioning\nspecification (i.e. they are a patch, minor, or major change).",
+      "properties": {
+        "is_active": {
+          "description": "Whether this realization's response is usable for an ERT update. Required.",
+          "title": "Is Active",
+          "type": "boolean"
+        },
+        "observation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hash used to relate this response to its observation. Optional.",
+          "title": "Observation Id"
+        },
+        "qc_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The QC error associated with this response. Optional.",
+          "title": "Qc Error"
+        },
+        "realization": {
+          "description": "Index column. The realization this row represents. Required.",
+          "title": "Realization",
+          "type": "integer"
+        },
+        "response_key": {
+          "description": "Index column. The response key this row represents. Required.",
+          "title": "Response Key",
+          "type": "string"
+        },
+        "response_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The simulated response value, or null if missing or invalid. Required.",
+          "title": "Response Value"
+        },
+        "well_connection_cell": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The well connection cell, or null when no cell is found. Required.",
+          "title": "Well Connection Cell"
+        }
+      },
+      "required": [
+        "realization",
+        "response_key",
+        "response_value",
+        "well_connection_cell",
+        "is_active"
+      ],
+      "title": "ErtResponsesRftResultRow",
+      "type": "object"
+    }
+  },
+  "$id": "https://main-fmu-schemas-dev.radix.equinor.com/schemas/file_formats/1.0.0/ert_responses_rft.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Represents the resultant Ert rft responses parquet file, which is\nnaturally a list of rows.\n\nConsumers who retrieve this parquet file must read it into a json-dictionary\nclearly equivalent format to validate it against the schema.",
+  "items": {
+    "$ref": "#/$defs/ErtResponsesRftResultRow"
+  },
+  "title": "ErtResponsesRftResult",
+  "type": "array",
+  "version": "1.0.0"
+}

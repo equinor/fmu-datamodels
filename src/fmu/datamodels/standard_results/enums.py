@@ -51,6 +51,29 @@ class StandardResultName(StrEnum):
     well_completions = "well_completions"
 
 
+class SimulatorMaps:
+    """Enumerations relevant to maps derived from reservoir simulation results."""
+
+    class Fluid(StrEnum):
+        """Hydrocarbon fluids a thickness map can represent."""
+
+        oil = "oil"
+        gas = "gas"
+
+    class CriticalSaturationKeyword(StrEnum):
+        """Simulator INIT keywords for critical saturation used for mobile maps."""
+
+        SOWCR = "SOWCR"
+        SOGCR = "SOGCR"
+        SGCR = "SGCR"
+
+    class HcThicknessMethod(StrEnum):
+        """Method used to compute the hydrocarbon column per cell."""
+
+        use_porv = "use_porv"
+        """PORV * S_hc / (DX * DY); honours the simulator pore volume."""
+
+
 class InplaceVolumes:
     """Enumerations relevant to inplace volumes tables."""
 

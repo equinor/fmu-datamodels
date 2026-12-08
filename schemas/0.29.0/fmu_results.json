@@ -1045,6 +1045,16 @@
       "title": "CountryItem",
       "type": "object"
     },
+    "CriticalSaturationKeyword": {
+      "description": "Simulator INIT keywords for critical saturation used for mobile maps.",
+      "enum": [
+        "SOWCR",
+        "SOGCR",
+        "SGCR"
+      ],
+      "title": "CriticalSaturationKeyword",
+      "type": "string"
+    },
     "CubeSpecification": {
       "description": "Specifies relevant values describing a cube object, i.e. a seismic cube.",
       "properties": {
@@ -4183,6 +4193,15 @@
       "title": "FileSchema",
       "type": "object"
     },
+    "Fluid": {
+      "description": "Hydrocarbon fluids a thickness map can represent.",
+      "enum": [
+        "oil",
+        "gas"
+      ],
+      "title": "Fluid",
+      "type": "string"
+    },
     "FluidContact": {
       "description": "A block describing a fluid contact. Shall be present if ``data.content``\n== ``fluid_contact``.",
       "properties": {
@@ -4673,6 +4692,14 @@
       ],
       "title": "GridModelStaticStandardResult",
       "type": "object"
+    },
+    "HcThicknessMethod": {
+      "description": "Method used to compute the hydrocarbon column per cell.",
+      "enum": [
+        "use_porv"
+      ],
+      "title": "HcThicknessMethod",
+      "type": "string"
     },
     "InplaceVolumesStandardResult": {
       "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'inplace_volumes' standard result.",
@@ -10257,8 +10284,14 @@
       "type": "object"
     },
     "SimulatorAveragePropertyStandardResult": {
-      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_average_property'\nstandard result.",
+      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_average_property'\nstandard result, a thickness-weighted vertical average of a simulator grid\nproperty per zone.",
       "properties": {
+        "coarsen": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Coarsen",
+          "type": "integer"
+        },
         "file_schema": {
           "anyOf": [
             {
@@ -10274,6 +10307,27 @@
           "const": "simulator_average_property",
           "title": "Name",
           "type": "string"
+        },
+        "property": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "PORO",
+            "PRESSURE"
+          ],
+          "title": "Property"
+        },
+        "zone_avg": {
+          "default": false,
+          "title": "Zone Avg",
+          "type": "boolean"
         }
       },
       "required": [
@@ -10305,8 +10359,14 @@
       "type": "object"
     },
     "SimulatorHcThicknessStandardResult": {
-      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_hc_thickness' standard result.",
+      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_hc_thickness' standard result,\nthe total hydrocarbon column per zone from a reservoir simulation.",
       "properties": {
+        "coarsen": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Coarsen",
+          "type": "integer"
+        },
         "file_schema": {
           "anyOf": [
             {
@@ -10318,10 +10378,30 @@
           ],
           "default": null
         },
+        "fluid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fluid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "method": {
+          "$ref": "#/$defs/HcThicknessMethod",
+          "default": "use_porv"
+        },
         "name": {
           "const": "simulator_hc_thickness",
           "title": "Name",
           "type": "string"
+        },
+        "zone_avg": {
+          "default": false,
+          "title": "Zone Avg",
+          "type": "boolean"
         }
       },
       "required": [
@@ -10353,8 +10433,25 @@
       "type": "object"
     },
     "SimulatorMobileHcThicknessStandardResult": {
-      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_mobile_hc_thickness'\nstandard result.",
+      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_mobile_hc_thickness'\nstandard result, the mobile (above critical saturation) hydrocarbon column\nper zone from a reservoir simulation.",
       "properties": {
+        "coarsen": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Coarsen",
+          "type": "integer"
+        },
+        "critical_saturation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CriticalSaturationKeyword"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "file_schema": {
           "anyOf": [
             {
@@ -10366,10 +10463,30 @@
           ],
           "default": null
         },
+        "fluid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fluid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "method": {
+          "$ref": "#/$defs/HcThicknessMethod",
+          "default": "use_porv"
+        },
         "name": {
           "const": "simulator_mobile_hc_thickness",
           "title": "Name",
           "type": "string"
+        },
+        "zone_avg": {
+          "default": false,
+          "title": "Zone Avg",
+          "type": "boolean"
         }
       },
       "required": [

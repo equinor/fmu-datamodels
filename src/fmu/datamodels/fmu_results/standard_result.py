@@ -19,6 +19,7 @@ from fmu.datamodels.standard_results import (
     PvtSchema,
     RelpermSchema,
     SimulatorFipregionsMappingSchema,
+    SimulatorMaps,
     SimulatorZoneLayerMappingSchema,
     StandardResultName,
     StratigraphyMappingSchema,
@@ -246,42 +247,77 @@ class SimulatorZoneLayerMappingStandardResult(StandardResult):
     """
 
 
-class SimulatorHcThicknessStandardResult(StandardResult):
+class SimulatorMapStandardResult(StandardResult):
+    """Common fields for map standard results derived from simulation results."""
+
+    zone_avg: bool = Field(default=False)
+    """If True, each zone was collapsed vertically per IJ column before the map
+    gridding (a faster but less accurate method)."""
+
+    coarsen: int = Field(default=1, ge=1)
+    """Only every n-th cell in I and J was used in the map gridding."""
+
+
+class SimulatorHcThicknessStandardResult(SimulatorMapStandardResult):
     """
     The ``standard_result`` field contains information about which standard results this
     data object represents.
 
-    This class contains metadata for the 'simulator_hc_thickness' standard result.
+    This class contains metadata for the 'simulator_hc_thickness' standard result,
+    the total hydrocarbon column per zone from a reservoir simulation.
     """
 
     name: Literal[StandardResultName.simulator_hc_thickness]
     """The identifying name for the 'simulator_hc_thickness' standard result."""
 
+    fluid: SimulatorMaps.Fluid | None = Field(default=None)
+    """The hydrocarbon fluid the thickness represents."""
 
-class SimulatorMobileHcThicknessStandardResult(StandardResult):
+    method: SimulatorMaps.HcThicknessMethod = SimulatorMaps.HcThicknessMethod.use_porv
+    """Method used to compute the hydrocarbon column per cell."""
+
+
+class SimulatorMobileHcThicknessStandardResult(SimulatorMapStandardResult):
     """
     The ``standard_result`` field contains information about which standard results this
     data object represents.
 
     This class contains metadata for the 'simulator_mobile_hc_thickness'
-    standard result.
+    standard result, the mobile (above critical saturation) hydrocarbon column
+    per zone from a reservoir simulation.
     """
 
     name: Literal[StandardResultName.simulator_mobile_hc_thickness]
     """The identifying name for the 'simulator_mobile_hc_thickness' standard result."""
 
+    fluid: SimulatorMaps.Fluid | None = Field(default=None)
+    """The hydrocarbon fluid the thickness represents."""
 
-class SimulatorAveragePropertyStandardResult(StandardResult):
+    critical_saturation: SimulatorMaps.CriticalSaturationKeyword | None = Field(
+        default=None
+    )
+    """The simulator keyword for the critical saturation subtracted from the
+    fluid saturation."""
+
+    method: SimulatorMaps.HcThicknessMethod = SimulatorMaps.HcThicknessMethod.use_porv
+    """Method used to compute the hydrocarbon column per cell."""
+
+
+class SimulatorAveragePropertyStandardResult(SimulatorMapStandardResult):
     """
     The ``standard_result`` field contains information about which standard results this
     data object represents.
 
     This class contains metadata for the 'simulator_average_property'
-    standard result.
+    standard result, a thickness-weighted vertical average of a simulator grid
+    property per zone.
     """
 
     name: Literal[StandardResultName.simulator_average_property]
     """The identifying name for the 'simulator_average_property' standard result."""
+
+    property: str | None = Field(default=None, examples=["PORO", "PRESSURE"])
+    """The simulator grid property keyword that was averaged."""
 
 
 class StratigraphyMappingStandardResult(StandardResult):

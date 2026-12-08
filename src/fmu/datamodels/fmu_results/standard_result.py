@@ -246,6 +246,44 @@ class SimulatorZoneLayerMappingStandardResult(StandardResult):
     """
 
 
+class SimulatorHcThicknessStandardResult(StandardResult):
+    """
+    The ``standard_result`` field contains information about which standard results this
+    data object represents.
+
+    This class contains metadata for the 'simulator_hc_thickness' standard result.
+    """
+
+    name: Literal[StandardResultName.simulator_hc_thickness]
+    """The identifying name for the 'simulator_hc_thickness' standard result."""
+
+
+class SimulatorMobileHcThicknessStandardResult(StandardResult):
+    """
+    The ``standard_result`` field contains information about which standard results this
+    data object represents.
+
+    This class contains metadata for the 'simulator_mobile_hc_thickness'
+    standard result.
+    """
+
+    name: Literal[StandardResultName.simulator_mobile_hc_thickness]
+    """The identifying name for the 'simulator_mobile_hc_thickness' standard result."""
+
+
+class SimulatorAveragePropertyStandardResult(StandardResult):
+    """
+    The ``standard_result`` field contains information about which standard results this
+    data object represents.
+
+    This class contains metadata for the 'simulator_average_property'
+    standard result.
+    """
+
+    name: Literal[StandardResultName.simulator_average_property]
+    """The identifying name for the 'simulator_average_property' standard result."""
+
+
 class StratigraphyMappingStandardResult(StandardResult):
     """
     The ``standard_result`` field contains information about which standard results this
@@ -537,6 +575,9 @@ class AnyStandardResult(RootModel):
         | ModelStratigraphyZonesStandardResult
         | SimulatorFipregionsMappingStandardResult
         | SimulatorZoneLayerMappingStandardResult
+        | SimulatorHcThicknessStandardResult
+        | SimulatorMobileHcThicknessStandardResult
+        | SimulatorAveragePropertyStandardResult
         | SimulatorInplaceVolumesStandardResult
         | StratigraphyMappingStandardResult
         | StructureDepthSurfaceStandardResult

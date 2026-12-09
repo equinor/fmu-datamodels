@@ -369,6 +369,26 @@ class FMUContext(StrEnum):
     realization = "realization"
 
 
+class IdentifyingAttribute(StrEnum):
+    """A metadata attribute that can tell the instances of a standard result apart.
+
+    Each value is the path to the attribute in the metadata.
+    """
+
+    data_name = "data.name"
+    """The name of the data object."""
+
+    fluid_contact = "data.fluid_contact.contact"
+    """The type of fluid contact."""
+
+    time_t0 = "data.time.t0.value"
+    """The first timestamp. Identifies data that represent a point in time."""
+
+    time_t1 = "data.time.t1.value"
+    """The second timestamp. Together with the first timestamp it identifies data
+    that represent a time interval."""
+
+
 class VerticalDomain(StrEnum):
     depth = "depth"
     """In the domain of depth."""

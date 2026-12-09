@@ -18,7 +18,7 @@ from pydantic import (
 
 from . import enums
 from .attribute_specification import AnyAttributeSpecification
-from .enums import PropertyAttribute
+from .enums import IdentifyingAttribute, PropertyAttribute
 from .specification import AnySpecification
 from .standard_result import AnyStandardResult
 
@@ -383,6 +383,41 @@ class Data(BaseModel):
     See :class:`Layer`.
 
     .. note:: ``base`` is required to use with this."""
+
+    @model_validator(mode="after")
+    def _validate_standard_result_uniqueness(self) -> Data:
+        """A standard result must have a value for every attribute that identifies
+        it, as two instances could otherwise not be told apart."""
+        if self.standard_result is None:
+            return self
+
+        standard_result = self.standard_result.root
+        if standard_result.uniqueness is None:
+            return self
+
+        missing = [
+            attribute.value
+            for attribute in standard_result.uniqueness.attributes
+            if _identifying_attribute_value(self, attribute) is None
+        ]
+        if missing:
+            raise ValueError(
+                f"The standard result '{standard_result.name}' is identified by "
+                f"{[a.value for a in standard_result.uniqueness.attributes]}, "
+                f"but {missing} is not set."
+            )
+        return self
+
+
+def _identifying_attribute_value(data: Data, attribute: IdentifyingAttribute) -> Any:
+    """Returns the value of an identifying attribute, or None if it is not set."""
+    value: Any = data
+    # The first part of the path is the 'data' block itself.
+    for part in attribute.split(".")[1:]:
+        value = getattr(value, part, None)
+        if value is None:
+            return None
+    return value
 
 
 class Co2MigrationData(Data):

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from dataclasses import dataclass
+from typing import Annotated, ClassVar, Literal
 
 from pydantic import (
     AnyHttpUrl,
@@ -9,6 +10,7 @@ from pydantic import (
     RootModel,
 )
 
+from fmu.datamodels.fmu_results.enums import FMUContext, IdentifyingAttribute
 from fmu.datamodels.standard_results import (
     ErtParametersSchema,
     FieldOutlineSchema,
@@ -53,11 +55,33 @@ class FileSchema(BaseModel):
     """The url to the standard result schema."""
 
 
+@dataclass(frozen=True)
+class Uniqueness:
+    """Describes what makes an instance of a standard result unique.
+
+    Within one ``within`` context there is at most one data object of the standard
+    result for each combination of values of ``attributes``.
+    """
+
+    within: FMUContext
+    """The FMU context that the uniqueness applies within, e.g. a realization."""
+
+    attributes: tuple[IdentifyingAttribute, ...] = ()
+    """The metadata attributes that tell the instances apart. Empty if there is only
+    one instance within the context."""
+
+
 class StandardResult(BaseModel):
     """
     The ``standard_result`` field contains information about which standard result this
     data object represents.
     """
+
+    uniqueness: ClassVar[Uniqueness | None] = None
+    """What makes an instance of this standard result unique, or ``None`` if this has
+    not been defined for the standard result. See :class:`Uniqueness`.
+
+    This describes the standard result itself and is not part of the metadata."""
 
     name: StandardResultName
     """The identifying standard result name for this data object."""
@@ -73,6 +97,8 @@ class ErtObservationsRftStandardResult(StandardResult):
 
     This class contains metadata for the 'observations_rft' standard result.
     """
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(within=FMUContext.ensemble)
 
     name: Literal[StandardResultName.observations_rft]
     """The identifying name for the 'observations_rft' standard result."""
@@ -91,6 +117,8 @@ class ErtObservationsSummaryStandardResult(StandardResult):
 
     This class contains metadata for the 'observations_summary' standard result.
     """
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(within=FMUContext.ensemble)
 
     name: Literal[StandardResultName.observations_summary]
     """The identifying name for the 'observations_summary' standard result."""
@@ -112,6 +140,8 @@ class ErtObservationsBreakthroughStandardResult(StandardResult):
 
     This class contains metadata for the 'observations_breakthrough' standard result.
     """
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(within=FMUContext.ensemble)
 
     name: Literal[StandardResultName.observations_breakthrough]
     """The identifying name for the 'observations_breakthrough' standard result."""
@@ -155,6 +185,8 @@ class ErtParametersStandardResult(StandardResult):
     This class contains metadata for the 'parameters' standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(within=FMUContext.ensemble)
+
     name: Literal[StandardResultName.parameters]
     """The identifying name for the 'parameters' standard result."""
 
@@ -172,6 +204,11 @@ class InplaceVolumesStandardResult(StandardResult):
 
     This class contains metadata for the 'inplace_volumes' standard result.
     """
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
 
     name: Literal[StandardResultName.inplace_volumes]
     """The identifying name for the 'inplace_volumes' standard result."""
@@ -254,6 +291,8 @@ class StratigraphyMappingStandardResult(StandardResult):
     This class contains metadata for the 'stratigraphy_mapping' standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(within=FMUContext.ensemble)
+
     name: Literal[StandardResultName.stratigraphy_mapping]
     """The identifying name for the 'stratigraphy_mapping' standard result."""
 
@@ -317,6 +356,11 @@ class StructureDepthSurfaceStandardResult(StandardResult):
     This class contains metadata for the 'structure_depth_surface' standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
+
     name: Literal[StandardResultName.structure_depth_surface]
     """The identifying name for the 'structure_depth_surface' standard result."""
 
@@ -329,6 +373,11 @@ class StructureDepthFaultSurfaceStandardResult(StandardResult):
     standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
+
     name: Literal[StandardResultName.structure_depth_fault_surface]
     """The identifying name for the 'structure_depth_fault_surface' standard result."""
 
@@ -340,6 +389,11 @@ class StructureTimeSurfaceStandardResult(StandardResult):
     This class contains metadata for the 'structure_time_surface' standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
+
     name: Literal[StandardResultName.structure_time_surface]
     """The identifying name for the 'structure_time_surface' standard result."""
 
@@ -350,6 +404,11 @@ class GridExtractedDepthSurfaceStandardResult(StandardResult):
     data object represent.
     This class contains metadata for the "grid_extracted_depth_surface' standard result.
     """
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
 
     name: Literal[StandardResultName.grid_extracted_depth_surface]
     """The identifying name for the 'grid_extracted_depth_surface' standard result."""
@@ -373,6 +432,11 @@ class StructureDepthIsochoreStandardResult(StandardResult):
     This class contains metadata for the 'structure_depth_isochore' standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
+
     name: Literal[StandardResultName.structure_depth_isochore]
     """The identifying name for the 'structure_depth_isochore' standard result."""
 
@@ -383,6 +447,11 @@ class StructureDepthFaultLinesStandardResult(StandardResult):
     data object represent.
     This class contains metadata for the 'structure_depth_fault_lines' standard result.
     """
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
 
     name: Literal[StandardResultName.structure_depth_fault_lines]
     """The identifying name for the 'structure_depth_fault_lines' standard result."""
@@ -404,6 +473,8 @@ class FieldOutlineStandardResult(StandardResult):
     This class contains metadata for the 'field_outline' standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(within=FMUContext.realization)
+
     name: Literal[StandardResultName.field_outline]
     """The identifying name for the 'field_outline' standard result."""
 
@@ -423,6 +494,14 @@ class FluidContactSurfaceStandardResult(StandardResult):
     This class contains metadata for the 'fluid_contact_surface' standard result.
     """
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(
+            IdentifyingAttribute.data_name,
+            IdentifyingAttribute.fluid_contact,
+        ),
+    )
+
     name: Literal[StandardResultName.fluid_contact_surface]
     """The identifying name for the 'fluid_contact_surface' standard result."""
 
@@ -433,6 +512,14 @@ class FluidContactOutlineStandardResult(StandardResult):
     data object represent.
     This class contains metadata for the 'fluid_contact_outline' standard result.
     """
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(
+            IdentifyingAttribute.data_name,
+            IdentifyingAttribute.fluid_contact,
+        ),
+    )
 
     name: Literal[StandardResultName.fluid_contact_outline]
     """The identifying name for the 'fluid_contact_outline' standard result."""
@@ -456,6 +543,11 @@ class LiftCurvesStandardResult(StandardResult):
 class ProductionNetworkStandardResult(StandardResult):
     """This class contains metadata for the 'production_network' standard result."""
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
+
     name: Literal[StandardResultName.production_network]
     """The identifying name for the 'production_network' standard result."""
 
@@ -476,6 +568,11 @@ class PvtStandardResult(StandardResult):
 class RelpermStandardResult(StandardResult):
     """This class contains metadata for the 'relperm' standard result."""
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
+
     name: Literal[StandardResultName.relperm]
     """The identifying name for the 'relperm' standard result."""
 
@@ -489,12 +586,22 @@ class RelpermStandardResult(StandardResult):
 class RftStandardResult(StandardResult):
     """This class contains metadata for the 'rft' standard result."""
 
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
+
     name: Literal[StandardResultName.rft]
     """The identifying name for the 'rft' standard result."""
 
 
 class SimulationTimeseriesStandardResult(StandardResult):
     """This class contains metadata for the 'simulationtimeseries' standard result."""
+
+    uniqueness: ClassVar[Uniqueness] = Uniqueness(
+        within=FMUContext.realization,
+        attributes=(IdentifyingAttribute.data_name,),
+    )
 
     name: Literal[StandardResultName.simulationtimeseries]
     """The identifying name for the 'simulationtimeseries' standard result."""

@@ -276,7 +276,7 @@
           "$ref": "#/$defs/SimulatorMobileHcThicknessStandardResult"
         },
         {
-          "$ref": "#/$defs/SimulatorAveragePropertyStandardResult"
+          "$ref": "#/$defs/SimulatorPropertySurfaceStandardResult"
         },
         {
           "$ref": "#/$defs/SimulatorInplaceVolumesStandardResult"
@@ -10283,59 +10283,6 @@
       "title": "SimulationTimeseriesStandardResult",
       "type": "object"
     },
-    "SimulatorAveragePropertyStandardResult": {
-      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_average_property'\nstandard result, a thickness-weighted vertical average of a simulator grid\nproperty per zone.",
-      "properties": {
-        "coarsen": {
-          "default": 1,
-          "minimum": 1,
-          "title": "Coarsen",
-          "type": "integer"
-        },
-        "file_schema": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/FileSchema"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "name": {
-          "const": "simulator_average_property",
-          "title": "Name",
-          "type": "string"
-        },
-        "property": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "examples": [
-            "PORO",
-            "PRESSURE"
-          ],
-          "title": "Property"
-        },
-        "zone_avg": {
-          "default": false,
-          "title": "Zone Avg",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "name"
-      ],
-      "title": "SimulatorAveragePropertyStandardResult",
-      "type": "object"
-    },
     "SimulatorFipregionsMappingStandardResult": {
       "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_fipregions_mapping'\nstandard result.",
       "properties": {
@@ -10493,6 +10440,59 @@
         "name"
       ],
       "title": "SimulatorMobileHcThicknessStandardResult",
+      "type": "object"
+    },
+    "SimulatorPropertySurfaceStandardResult": {
+      "description": "The ``standard_result`` field contains information about which standard results this\ndata object represents.\n\nThis class contains metadata for the 'simulator_property_surface'\nstandard result, a thickness-weighted vertical average of a simulator grid\nproperty per zone.",
+      "properties": {
+        "coarsen": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Coarsen",
+          "type": "integer"
+        },
+        "file_schema": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FileSchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "const": "simulator_property_surface",
+          "title": "Name",
+          "type": "string"
+        },
+        "property": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "PORO",
+            "PRESSURE"
+          ],
+          "title": "Property"
+        },
+        "zone_avg": {
+          "default": false,
+          "title": "Zone Avg",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "SimulatorPropertySurfaceStandardResult",
       "type": "object"
     },
     "SimulatorZoneLayerMappingStandardResult": {

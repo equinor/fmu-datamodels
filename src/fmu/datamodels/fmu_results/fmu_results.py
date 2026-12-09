@@ -51,7 +51,7 @@ class FmuResultsSchema(SchemaBase):
 
     - Added 'simulator_hc_thickness' standard result.
     - Added 'simulator_mobile_hc_thickness' standard result.
-    - Added 'simulator_average_property' standard result.
+    - Added 'simulator_property_surface' standard result.
 
     #### 0.28.0
 

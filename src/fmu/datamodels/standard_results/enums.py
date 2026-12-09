@@ -25,7 +25,7 @@ class StandardResultName(StrEnum):
     simulator_zone_layer_mapping = "simulator_zone_layer_mapping"
     simulator_hc_thickness = "simulator_hc_thickness"
     simulator_mobile_hc_thickness = "simulator_mobile_hc_thickness"
-    simulator_average_property = "simulator_average_property"
+    simulator_property_surface = "simulator_property_surface"
     structure_depth_surface = "structure_depth_surface"
     structure_time_surface = "structure_time_surface"
     grid_extracted_depth_surface = "grid_extracted_depth_surface"

@@ -303,18 +303,18 @@ class SimulatorMobileHcThicknessStandardResult(SimulatorMapStandardResult):
     """Method used to compute the hydrocarbon column per cell."""
 
 
-class SimulatorAveragePropertyStandardResult(SimulatorMapStandardResult):
+class SimulatorPropertySurfaceStandardResult(SimulatorMapStandardResult):
     """
     The ``standard_result`` field contains information about which standard results this
     data object represents.
 
-    This class contains metadata for the 'simulator_average_property'
+    This class contains metadata for the 'simulator_property_surface'
     standard result, a thickness-weighted vertical average of a simulator grid
     property per zone.
     """
 
-    name: Literal[StandardResultName.simulator_average_property]
-    """The identifying name for the 'simulator_average_property' standard result."""
+    name: Literal[StandardResultName.simulator_property_surface]
+    """The identifying name for the 'simulator_property_surface' standard result."""
 
     property: str | None = Field(default=None, examples=["PORO", "PRESSURE"])
     """The simulator grid property keyword that was averaged."""
@@ -613,7 +613,7 @@ class AnyStandardResult(RootModel):
         | SimulatorZoneLayerMappingStandardResult
         | SimulatorHcThicknessStandardResult
         | SimulatorMobileHcThicknessStandardResult
-        | SimulatorAveragePropertyStandardResult
+        | SimulatorPropertySurfaceStandardResult
         | SimulatorInplaceVolumesStandardResult
         | StratigraphyMappingStandardResult
         | StructureDepthSurfaceStandardResult

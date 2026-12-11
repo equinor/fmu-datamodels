@@ -1,4 +1,4 @@
-from .enums import StandardResultName
+from .enums import SimulatorMaps, StandardResultName
 from .ert_observations_breakthrough import (
     ErtObservationsBreakthroughResult,
     ErtObservationsBreakthroughSchema,
@@ -82,6 +82,7 @@ __all__ = [
     "SimulatorFipregionsMappingSchema",
     "SimulatorInplaceVolumesResult",
     "SimulatorInplaceVolumesSchema",
+    "SimulatorMaps",
     "SimulatorZoneLayerMappingResult",
     "SimulatorZoneLayerMappingSchema",
     "StratigraphyMappingResult",

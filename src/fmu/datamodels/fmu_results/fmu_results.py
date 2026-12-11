@@ -44,9 +44,13 @@ if TYPE_CHECKING:
 class FmuResultsSchema(SchemaBase):
     """The main metadata export describing the results."""
 
-    VERSION: VersionStr = "0.28.0"
+    VERSION: VersionStr = "0.28.1"
 
     VERSION_CHANGELOG: str = """
+    #### 0.28.1
+
+    - Added `data.property.attribute` to `$contractual`.
+
     #### 0.28.0
 
     - Added `file.relative_path_dir` and `file.runpath_relative_path_dir`.
@@ -255,6 +259,7 @@ class FmuResultsSchema(SchemaBase):
         "data.is_prediction",
         "data.name",
         "data.offset",
+        "data.property.attribute",
         "data.seismic.attribute",
         "data.spec.columns",
         "data.spec.value_statistics",

@@ -44,9 +44,13 @@ if TYPE_CHECKING:
 class FmuResultsSchema(SchemaBase):
     """The main metadata export describing the results."""
 
-    VERSION: VersionStr = "0.28.0"
+    VERSION: VersionStr = "0.29.0"
 
     VERSION_CHANGELOG: str = """
+    #### 0.29.0
+
+    - Bumped the ERT observations file schemas to version 0.1.2.
+
     #### 0.28.0
 
     - Added `file.relative_path_dir` and `file.runpath_relative_path_dir`.

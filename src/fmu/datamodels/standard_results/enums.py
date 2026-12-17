@@ -23,6 +23,9 @@ class StandardResultName(StrEnum):
     simulator_fipregions_mapping = "simulator_fipregions_mapping"
     simulator_inplace_volumes = "simulator_inplace_volumes"
     simulator_zone_layer_mapping = "simulator_zone_layer_mapping"
+    simulator_hc_thickness = "simulator_hc_thickness"
+    simulator_mobile_hc_thickness = "simulator_mobile_hc_thickness"
+    simulator_property_surface = "simulator_property_surface"
     structure_depth_surface = "structure_depth_surface"
     structure_time_surface = "structure_time_surface"
     grid_extracted_depth_surface = "grid_extracted_depth_surface"
@@ -46,6 +49,29 @@ class StandardResultName(StrEnum):
     simulationtimeseries = "simulationtimeseries"
     transmissibilities = "transmissibilities"
     well_completions = "well_completions"
+
+
+class SimulatorMaps:
+    """Enumerations relevant to maps derived from reservoir simulation results."""
+
+    class Fluid(StrEnum):
+        """Hydrocarbon fluids a thickness map can represent."""
+
+        oil = "oil"
+        gas = "gas"
+
+    class CriticalSaturationKeyword(StrEnum):
+        """Simulator INIT keywords for critical saturation used for mobile maps."""
+
+        SOWCR = "SOWCR"
+        SOGCR = "SOGCR"
+        SGCR = "SGCR"
+
+    class HcThicknessMethod(StrEnum):
+        """Method used to compute the hydrocarbon column per cell."""
+
+        use_porv = "use_porv"
+        """PORV * S_hc / (DX * DY); honours the simulator pore volume."""
 
 
 class InplaceVolumes:

@@ -18,6 +18,8 @@ class StandardResultName(StrEnum):
     observations_rft = "observations_rft"
     observations_breakthrough = "observations_breakthrough"
     observations_seismic = "observations_seismic"
+    responses_summary = "responses_summary"
+    responses_rft = "responses_rft"
     field_outline = "field_outline"
     inplace_volumes = "inplace_volumes"
     simulator_fipregions_mapping = "simulator_fipregions_mapping"
@@ -181,6 +183,23 @@ class ModelStratigraphy:
 
         name = "name"
         type = "type"
+
+
+class ErtResponses:
+    """Enumerations relevant to response tables extracted from Ert storage."""
+
+    class SummaryColumns(IndexColumnsStrEnum):
+        """The index columns for a summary responses table."""
+
+        realization = "realization"
+        response_key = "response_key"
+        time = "time"
+
+    class RftColumns(IndexColumnsStrEnum):
+        """The index columns for an rft responses table."""
+
+        realization = "realization"
+        response_key = "response_key"
 
 
 class SimulatorFipregionsMapping:

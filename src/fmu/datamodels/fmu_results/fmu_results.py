@@ -50,6 +50,7 @@ class FmuResultsSchema(SchemaBase):
     #### 0.29.0
 
     - Bumped the ERT observations file schemas to version 0.1.2.
+    - Added 'responses_summary' and 'responses_rft' standard results.
 
     #### 0.28.0
 

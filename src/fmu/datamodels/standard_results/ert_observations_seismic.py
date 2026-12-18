@@ -17,8 +17,8 @@ class ErtObservationsSeismicResultRow(BaseModel):
 
     model_config = ConfigDict(use_attribute_docstrings=True)
 
-    observation_id: str = Field(min_length=1)
-    """Identifier used to relate this observation to its response. Required."""
+    observation_id: str | None = Field(default=None, min_length=1)
+    """Identifier used to relate this observation to its response. Optional."""
 
     response_key: str
     """Index column. The response key this row represents. Required."""
@@ -58,7 +58,7 @@ class ErtObservationsSeismicSchema(SchemaBase):
     VERSION_CHANGELOG: str = """
     #### 0.1.2
 
-    - Added required `observation_id` field, used to relate an observation to its
+    - Added optional `observation_id` field, used to relate an observation to its
       response.
 
     #### 0.1.0

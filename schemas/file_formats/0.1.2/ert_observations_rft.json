@@ -37,10 +37,18 @@
           "type": "number"
         },
         "observation_id": {
-          "description": "Identifier used to relate this observation to its response. Required.",
-          "minLength": 1,
-          "title": "Observation Id",
-          "type": "string"
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Identifier used to relate this observation to its response. Optional.",
+          "title": "Observation Id"
         },
         "observation_value": {
           "description": "The observation value this row represents. Required.",
@@ -82,7 +90,6 @@
         }
       },
       "required": [
-        "observation_id",
         "response_key",
         "property",
         "well",
